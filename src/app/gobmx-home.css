@@ -1,120 +1,184 @@
-/* Réplica visual de la portada gob.mx (complementa style-home.css del sitio oficial). */
-.gobmx-home-hero {
-  background-color: #611232;
-  color: #fff;
+/* Ajustes del clon gob.mx — los estilos base vienen de style-home.css oficial (vía manifest). */
+
+#gobmx-clone-wrapper {
+  background-color: #fff !important;
 }
 
-.gobmx-home-hero .ui-text-gob-mx {
-  font-family: Patria, "Noto Sans", serif;
-  font-size: clamp(3.5rem, 9vw, 6rem);
-  font-weight: 400;
-  line-height: 0.95;
-  letter-spacing: -0.02em;
+.adyt-background-header.gobmx-top-bar {
+  background-color: #611232 !important;
 }
 
-.gobmx-home-hero .ui-text-segundo-text {
-  font-family: "Noto Sans", sans-serif;
-  font-size: clamp(1.35rem, 3.2vw, 2.35rem);
-  font-weight: 600;
-  line-height: 1.15;
+.gobmx-pg-home-buscador.ui-pg-home-buscador {
+  background: linear-gradient(
+    96deg,
+    var(--Primarios-Guinda-700, #3a0b1e) 35.33%,
+    var(--Primarios-Guinda-500, #9b2247) 100.59%
+  );
+  max-width: 100%;
+  padding: 0 0 2% 0;
+  margin: 0;
+  border-radius: 0 0 50% 50% / 7% 7%;
 }
 
-.gobmx-buscador-pill {
+.gobmx-pg-home-buscador.ui-pg-background-image-greca {
+  background-image: url("https://www.gob.mx/resources/img/home/img-greca.svg") !important;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center top;
+}
+
+.gobmx-campaign-wrap {
   display: flex;
-  align-items: stretch;
-  width: min(100%, 920px);
+  height: 100%;
+  justify-content: flex-start;
+  align-items: flex-end;
+}
+
+.gobmx-campaign-portrait {
+  max-width: 291px;
+  max-height: 255px;
+  width: 100%;
+  margin-left: 14%;
+}
+
+.gobmx-campaign-year-badge {
+  max-width: 144px;
+  max-height: 152px;
+  width: 100%;
+  margin-left: -6%;
+  margin-bottom: 50%;
+}
+
+.gobmx-portal-buscador-row {
+  display: flex;
+  width: 95%;
+  max-width: 1280px;
   margin: 0 auto;
+  align-items: stretch;
   background: #fff;
-  border-radius: 9999px;
+  border-radius: 100px 0 0 100px;
   overflow: hidden;
-  min-height: 56px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  min-height: 90px;
 }
 
-.gobmx-buscador-pill input {
+.gobmx-portal-buscador-row .ui-input-buscador {
   flex: 1;
-  border: 0;
-  outline: none;
-  padding: 0 1.25rem;
-  font-size: 1rem;
-  color: #333;
-  background: transparent;
-}
-
-.gobmx-buscador-pill input::placeholder {
-  color: #767676;
-}
-
-.gobmx-buscador-submit {
-  width: 56px;
-  min-width: 56px;
-  border: 0;
-  margin: 4px;
-  border-radius: 9999px;
-  background: #611232;
   display: flex;
-  align-items: center;
-  justify-content: center;
+}
+
+.gobmx-portal-buscador-row .ui-inputfield {
+  width: 100%;
+  background: #fff;
+  height: 90px;
+  border: none;
+  outline: none;
+  color: #434343;
+  font-size: clamp(1rem, 2.5vw, 1.75rem);
+  font-style: italic;
+  font-weight: 500;
+  padding: 0 1.5rem;
+  font-family: "Noto Sans", sans-serif !important;
+}
+
+.gobmx-portal-buscador-row .ui-inputfield::placeholder {
+  color: #aaa;
+}
+
+.gobmx-portal-buscador-row .ui-btn-buscar {
+  border-radius: 0 100px 100px 0;
+  border: none;
+  background: #611232;
+  min-width: 100px;
+  width: 120px;
+  height: 90px !important;
   cursor: pointer;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 40px;
 }
 
-.gobmx-buscador-submit:disabled {
-  opacity: 0.65;
-  cursor: wait;
+.gobmx-portal-buscador-row .ui-btn-buscar:disabled {
+  opacity: 0.7;
 }
 
-.gobmx-tag-chip {
-  display: inline-flex;
-  align-items: center;
+.tag-button-movil {
+  display: flex;
   justify-content: center;
-  padding: 0.5rem 1.25rem;
+  align-items: center;
+  padding: 10px 18px;
   border-radius: 9999px;
-  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  border: 2px solid #fff;
+  background: transparent;
+  min-height: 44px;
+}
+
+.tag-button-text-movil {
   color: #fff;
-  font-size: 0.875rem;
+  font-size: 14px;
   font-weight: 600;
   white-space: nowrap;
-  transition: background 0.2s;
+  font-family: "Noto Sans", sans-serif !important;
 }
 
-.gobmx-tag-chip:hover {
-  background: rgba(255, 255, 255, 0.12);
-}
-
-.gobmx-hero-curve {
-  display: block;
-  width: 100%;
-  height: 48px;
-  margin-top: -1px;
-}
-
-.gobmx-card-tramite {
-  background: #611232;
-  border-radius: 12px;
-  color: #fff;
-  min-height: 140px;
-  padding: 1.25rem 1.5rem;
+.gobmx-quick-access {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  max-width: 1100px;
+  margin: 1.25rem auto 0;
+  padding: 0 1rem;
+}
+
+.login-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: #fff !important;
+  font-size: 16px !important;
+  font-weight: 600;
+  font-family: "Noto Sans", sans-serif !important;
+}
+
+.ui-alineado-links-contadores-001 {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  text-decoration: none;
+  height: 100%;
+  min-height: 44px;
+}
+
+.ui-btn-pnl-reference-sitio-01 {
+  display: inline-block;
+  border-radius: 8px;
+  border: 1px solid #611232;
+  background: #611232;
+  color: #fff !important;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 10px 16px;
+  text-decoration: none;
+}
+
+.pg-cards-consulta .ui-cards-consulta-p {
+  display: flex;
   justify-content: space-between;
+  align-items: stretch;
+  min-height: 155px;
 }
 
-.gobmx-card-tramite .label-consulta {
-  font-size: 0.9rem;
-  opacity: 0.9;
-}
-
-.gobmx-card-tramite .label-titulo {
-  font-size: 1.35rem;
-  font-weight: 700;
-  line-height: 1.2;
-}
-
-.gobmx-card-blanca {
+.ui-btn-pnl-reference-sitio-02 {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 8px;
+  border: 1px solid #611232;
   background: #fff;
-  border: 1px solid #e5e5e5;
-  border-radius: 12px;
-  padding: 1.25rem;
-  min-height: 200px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  color: #611232 !important;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 10px 16px;
+  text-decoration: none;
 }

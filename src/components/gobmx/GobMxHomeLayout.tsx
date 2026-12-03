@@ -19,115 +19,127 @@ export function GobMxHomeLayout({
   const [menuAbierto, setMenuAbierto] = useState(false);
 
   return (
-    <main className="gobmx-portal-shell min-h-screen bg-white">
-      <section className="gobmx-home-hero">
-        <div className="max-w-[1280px] mx-auto px-4 pt-3 pb-2">
-          <div className="flex items-center justify-between gap-3">
-            <GobMxOutboundLink href="https://www.gob.mx/" className="shrink-0">
+    <div id="gobmx-clone-wrapper" className="gobmx-portal-shell min-h-screen">
+      <header className="adyt-background-header gobmx-top-bar">
+        <div className="adyt-max-content-header max-w-[1280px] mx-auto px-4 py-3 flex items-center justify-between gap-3">
+          <GobMxOutboundLink href="https://www.gob.mx/" className="shrink-0">
+            <img
+              src={design.logoDesktopUrl}
+              alt="Gobierno de México"
+              className="hidden md:block h-[72px] w-auto max-w-[200px]"
+            />
+            <img
+              src={design.logoMobileUrl}
+              alt="Gobierno de México"
+              className="md:hidden h-[34px] w-auto max-w-[95px]"
+            />
+          </GobMxOutboundLink>
+          <nav className="hidden lg:flex items-center gap-2 text-white">
+            <GobMxOutboundLink
+              href="https://www.gob.mx/tramites"
+              className="px-2 py-1 text-[16px] font-semibold hover:underline"
+              style={{ fontFamily: "'Noto Sans', sans-serif", color: "#fff" }}
+            >
+              Trámites
+            </GobMxOutboundLink>
+            <GobMxOutboundLink
+              href="https://www.gob.mx/gobierno"
+              className="px-2 py-1 text-[16px] font-semibold hover:underline"
+              style={{ fontFamily: "'Noto Sans', sans-serif", color: "#fff" }}
+            >
+              Gobierno
+            </GobMxOutboundLink>
+            <GobMxOutboundLink href="https://llave.gob.mx/" className="login-link">
+              Iniciar sesión
               <img
-                src={design.logoDesktopUrl}
-                alt="Gobierno de México"
-                className="hidden md:block h-[72px] w-auto max-w-[200px]"
-              />
-              <img
-                src={design.logoMobileUrl}
-                alt="Gobierno de México"
-                className="md:hidden h-[34px] w-auto max-w-[95px]"
+                src={design.home.llaveLoginIconUrl}
+                alt="Llave MX"
+                className="h-8 w-auto ui-btn-login-llavemx"
               />
             </GobMxOutboundLink>
-            <nav className="hidden lg:flex items-center gap-1 text-white">
-              <GobMxOutboundLink
-                href="https://www.gob.mx/tramites"
-                className="px-2 py-1 text-[16px] font-semibold hover:underline"
-              >
-                Trámites
-              </GobMxOutboundLink>
-              <GobMxOutboundLink
-                href="https://www.gob.mx/gobierno"
-                className="px-2 py-1 text-[16px] font-semibold hover:underline"
-              >
-                Gobierno
-              </GobMxOutboundLink>
-              <GobMxOutboundLink
-                href="https://llave.gob.mx/"
-                className="px-2 py-1 text-[16px] font-semibold hover:underline flex items-center gap-2"
-              >
-                Iniciar sesión
-                <img
-                  src={design.home.llaveLoginIconUrl}
-                  alt="Llave MX"
-                  className="h-8 w-auto"
-                />
-              </GobMxOutboundLink>
-              <GobMxOutboundLink
-                href="https://www.gob.mx/busqueda"
-                className="px-2 py-1"
-                aria-label="Buscar en gob.mx"
-              >
-                <img src={design.searchIconUrl} alt="" width={24} height={24} />
-              </GobMxOutboundLink>
-            </nav>
-            <button
-              type="button"
-              className="lg:hidden p-2"
-              aria-label="Menú"
-              onClick={() => setMenuAbierto(!menuAbierto)}
+            <GobMxOutboundLink
+              href="https://www.gob.mx/busqueda"
+              className="px-2"
+              aria-label="Buscar en gob.mx"
             >
-              {menuAbierto ? <X className="h-7 w-7" /> : <Menu className="h-7 w-7" />}
-            </button>
-          </div>
-          {menuAbierto && (
-            <nav className="lg:hidden flex flex-col gap-3 py-4 border-t border-white/20 mt-2">
-              <GobMxOutboundLink href="https://www.gob.mx/tramites">Trámites</GobMxOutboundLink>
-              <GobMxOutboundLink href="https://www.gob.mx/gobierno">Gobierno</GobMxOutboundLink>
-              <GobMxOutboundLink href="https://llave.gob.mx/">Iniciar sesión</GobMxOutboundLink>
-            </nav>
-          )}
+              <img src={design.searchIconUrl} alt="" width={24} height={24} />
+            </GobMxOutboundLink>
+          </nav>
+          <button
+            type="button"
+            className="lg:hidden p-2 text-white"
+            aria-label="Menú"
+            onClick={() => setMenuAbierto(!menuAbierto)}
+          >
+            {menuAbierto ? <X className="h-7 w-7" /> : <Menu className="h-7 w-7" />}
+          </button>
         </div>
+        {menuAbierto && (
+          <nav className="lg:hidden flex flex-col gap-3 px-4 pb-4 text-white border-t border-white/20">
+            <GobMxOutboundLink href="https://www.gob.mx/tramites">Trámites</GobMxOutboundLink>
+            <GobMxOutboundLink href="https://www.gob.mx/gobierno">Gobierno</GobMxOutboundLink>
+            <GobMxOutboundLink href="https://llave.gob.mx/">Iniciar sesión</GobMxOutboundLink>
+          </nav>
+        )}
+      </header>
 
-        <div className="max-w-[1280px] mx-auto px-4 pb-4 md:pb-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-end">
-            <div className="pt-4 md:pt-8 pb-2">
-              <span className="ui-text-gob-mx block">gob.mx</span>
-              <div className="ui-subtext mt-3 flex flex-col">
+      <section className="ui-outputpanel ui-widget ui-pg-home-buscador gobmx-pg-home-buscador ui-pg-background-image-greca">
+        <div className="ui-panelgrid ui-fluid ui-pg-transparent max-w-[1280px] w-full mx-auto px-4 pt-6 md:pt-10">
+          <div className="ui-g grid grid-cols-1 md:grid-cols-2 gap-4 items-end">
+            <div className="ui-text-group-title">
+              <span className="ui-text-gob-mx block" style={{ maxWidth: 314 }}>
+                gob.mx
+              </span>
+              <div className="ui-subtext flex flex-col mt-3">
                 <span className="ui-text-segundo-text">Buscador de trámites federales</span>
                 <span className="ui-text-segundo-text">y programas sociales</span>
               </div>
             </div>
-            <div className="flex justify-center md:justify-end items-end">
+            <div className="gobmx-campaign-wrap relative justify-center md:justify-end">
               <img
-                src={design.home.campaignImageUrl}
+                src={design.home.campaignPortraitUrl}
                 alt=""
-                className="max-h-[220px] md:max-h-[320px] w-auto object-contain"
+                className="gobmx-campaign-portrait hidden sm:block"
+              />
+              <img
+                src={design.home.campaignYearBadgeUrl}
+                alt=""
+                className="gobmx-campaign-year-badge hidden md:block absolute right-[10%] bottom-[30%]"
               />
             </div>
           </div>
 
-          <div className="mt-6 md:mt-8 px-1">{searchSlot}</div>
+          <div className="ui-pg-buscador-padding-00 mt-8 md:mt-10">{searchSlot}</div>
 
-          <div className="mt-4 flex gap-2 overflow-x-auto pb-2 px-1 scrollbar-thin">
+          <div className="gobmx-quick-access">
             {design.home.quickAccessLabels.map((label) => {
               const href = GOBMX_QUICK_LINKS[label] ?? "https://www.gob.mx/tramites";
               return (
-                <GobMxOutboundLink key={label} href={href} className="gobmx-tag-chip shrink-0">
-                  {label}
+                <GobMxOutboundLink key={label} href={href} className="ui-link-no-focus">
+                  <div className="tag-button-movil">
+                    <span className="tag-button-text-movil">{label}</span>
+                  </div>
                 </GobMxOutboundLink>
               );
             })}
           </div>
 
-          <p className="text-sm md:text-base text-center text-white/95 max-w-4xl mx-auto mt-6 leading-relaxed px-2">
-            {design.home.stateNoticeText}
-          </p>
+          <div className="panel-mensaje">
+            <label className="texto-mensaje">
+              Si tu búsqueda de trámite o programa social es{" "}
+              <span style={{ fontWeight: 700 }}>estatal</span> o{" "}
+              <span style={{ fontWeight: 700 }}>municipal</span>, es posible que aún no se
+              encuentre en el portal.{" "}
+              <span style={{ fontWeight: 700 }}>
+                Estamos trabajando para integrarlos próximamente.
+              </span>
+            </label>
+          </div>
         </div>
-
-        <svg className="gobmx-hero-curve" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden>
-          <path fill="#ffffff" d="M0,24 C360,56 1080,56 1440,24 L1440,48 L0,48 Z" />
-        </svg>
       </section>
 
       <div className="bg-white">{children}</div>
       {footer}
-    </main>
+    </div>
   );
 }

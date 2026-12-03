@@ -86,16 +86,17 @@ export default function PortalConsultaBuscador({
   };
 
   const searchSlot = (
-    <>
-      <form
-        className="gobmx-buscador-pill"
-        onSubmit={(e) => {
-          e.preventDefault();
-          buscarFolio();
-        }}
-      >
+    <form
+      className="gobmx-portal-buscador-row"
+      onSubmit={(e) => {
+        e.preventDefault();
+        buscarFolio();
+      }}
+    >
+      <span className="ui-autocomplete ui-input-buscador">
         <input
           type="text"
+          className="ui-inputfield ui-corner-all"
           placeholder={placeholderBusqueda}
           value={busqueda}
           onChange={(e) => setBusqueda(e.target.value.toUpperCase())}
@@ -103,16 +104,17 @@ export default function PortalConsultaBuscador({
           maxLength={70}
           aria-label="CURP y clave de acceso"
         />
-        <button
-          type="submit"
-          className="gobmx-buscador-submit"
-          disabled={buscando}
-          aria-label="Buscar"
-        >
-          <img src={design.searchIconUrl} alt="" width={22} height={22} className="brightness-0 invert" />
-        </button>
-      </form>
-    </>
+      </span>
+      <button
+        type="submit"
+        className="ui-button ui-btn-buscar"
+        disabled={buscando}
+        aria-label="Buscar"
+        style={{
+          backgroundImage: `url(${design.home.searchButtonIconUrl})`,
+        }}
+      />
+    </form>
   );
 
   return (

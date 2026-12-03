@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   title: "Portal Gob MX",
   description: siteDescription,
   icons: {
-    icon: "https://ext.same-assets.com/2098432521/920971351.ico",
+    icon: "https://www.gob.mx/resources/img/favicon.ico",
   },
   openGraph: {
     type: "website",

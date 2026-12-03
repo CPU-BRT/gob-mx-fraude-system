@@ -7,7 +7,12 @@ const DEFAULT_LOGO = "https://www.gob.mx/resources/img/logo_gob_mx.png";
 const DEFAULT_SEARCH_ICON = "https://www.gob.mx/resources/img/search.svg";
 
 export type GobMxHomeContent = {
-  campaignImageUrl: string;
+  campaignPortraitUrl: string;
+  campaignYearBadgeUrl: string;
+  credencialImageUrl: string;
+  arrowIconUrl: string;
+  searchButtonIconUrl: string;
+  grecaPatternUrl: string;
   llaveLoginIconUrl: string;
   quickAccessLabels: string[];
   stateNoticeText: string;
@@ -72,21 +77,43 @@ function extractCssVersion(html: string): string | null {
   return m ? m[1] : null;
 }
 
+const V = "1b875a7";
+const J = (p: string) =>
+  `https://www.gob.mx/jakarta.faces.resource/home/${p}.xhtml?ln=img&v=${V}`;
+
 const DEFAULT_HOME: GobMxHomeContent = {
-  campaignImageUrl:
-    "https://www.gob.mx/jakarta.faces.resource/home/img-anio-gob.png.xhtml?ln=img&v=1b875a7",
-  llaveLoginIconUrl:
-    "https://www.gob.mx/jakarta.faces.resource/home/btn-login-llave.svg.xhtml?ln=img&v=1b875a7",
+  campaignPortraitUrl: J("img-anio-gob.png"),
+  campaignYearBadgeUrl: J("img-anio.png"),
+  credencialImageUrl: J("img_credencial.png"),
+  arrowIconUrl: J("ic-white-right.svg"),
+  searchButtonIconUrl: "https://www.gob.mx/resources/img/home/Vector.svg",
+  grecaPatternUrl: "https://www.gob.mx/resources/img/home/img-greca.svg",
+  llaveLoginIconUrl: J("btn-login-llave.svg"),
   quickAccessLabels: Object.keys(GOBMX_QUICK_LINKS),
   stateNoticeText:
     "Si tu búsqueda de trámite o programa social es estatal o municipal, es posible que aún no se encuentre en el portal. Estamos trabajando para integrarlos próximamente.",
 };
 
 function extractHomeContent(html: string): GobMxHomeContent {
-  const campaignImageUrl = extractAsset(
+  const campaignPortraitUrl = extractAsset(
     html,
     /id="frmHome:imgAnioGob"[^>]+src="([^"]+)"/i,
-    DEFAULT_HOME.campaignImageUrl
+    DEFAULT_HOME.campaignPortraitUrl
+  );
+  const campaignYearBadgeUrl = extractAsset(
+    html,
+    /id="frmHome:imgAnioGobText"[^>]+src="([^"]+)"/i,
+    DEFAULT_HOME.campaignYearBadgeUrl
+  );
+  const credencialImageUrl = extractAsset(
+    html,
+    /id="frmHome:imgCrdencial"[^>]+src="([^"]+)"/i,
+    DEFAULT_HOME.credencialImageUrl
+  );
+  const arrowIconUrl = extractAsset(
+    html,
+    /src="(\/jakarta\.faces\.resource\/home\/ic-white-right\.svg[^"]*)"/i,
+    DEFAULT_HOME.arrowIconUrl
   );
   const llaveLoginIconUrl = extractAsset(
     html,
@@ -105,7 +132,12 @@ function extractHomeContent(html: string): GobMxHomeContent {
       .trim();
   }
   return {
-    campaignImageUrl,
+    campaignPortraitUrl,
+    campaignYearBadgeUrl,
+    credencialImageUrl,
+    arrowIconUrl,
+    searchButtonIconUrl: DEFAULT_HOME.searchButtonIconUrl,
+    grecaPatternUrl: DEFAULT_HOME.grecaPatternUrl,
     llaveLoginIconUrl,
     quickAccessLabels: quickAccessLabels.length ? quickAccessLabels : DEFAULT_HOME.quickAccessLabels,
     stateNoticeText,

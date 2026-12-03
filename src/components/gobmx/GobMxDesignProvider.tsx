@@ -21,8 +21,16 @@ const fallbackManifest: GobMxDesignManifest = {
   searchIconUrl: "https://www.gob.mx/resources/img/search.svg",
   cssVersion: null,
   home: {
-    campaignImageUrl:
+    campaignPortraitUrl:
       "https://www.gob.mx/jakarta.faces.resource/home/img-anio-gob.png.xhtml?ln=img&v=1b875a7",
+    campaignYearBadgeUrl:
+      "https://www.gob.mx/jakarta.faces.resource/home/img-anio.png.xhtml?ln=img&v=1b875a7",
+    credencialImageUrl:
+      "https://www.gob.mx/jakarta.faces.resource/home/img_credencial.png.xhtml?ln=img&v=1b875a7",
+    arrowIconUrl:
+      "https://www.gob.mx/jakarta.faces.resource/home/ic-white-right.svg.xhtml?ln=img&v=1b875a7",
+    searchButtonIconUrl: "https://www.gob.mx/resources/img/home/Vector.svg",
+    grecaPatternUrl: "https://www.gob.mx/resources/img/home/img-greca.svg",
     llaveLoginIconUrl:
       "https://www.gob.mx/jakarta.faces.resource/home/btn-login-llave.svg.xhtml?ln=img&v=1b875a7",
     quickAccessLabels: [
