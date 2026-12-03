@@ -8,7 +8,7 @@ import {
   buscarCasoPorFolioCompletoAdmin,
   guardarCasoAdmin,
   obtenerUltimoConsecutivoAdmin,
-} from '@/server/caso-firestore-admin';
+} from '@/server/caso-admin-backend';
 import type { Caso, ClaveAcceso } from '@/app/lib/caso-model';
 
 async function isAdminRequest(request: NextRequest): Promise<boolean> {

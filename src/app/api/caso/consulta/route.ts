@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { buscarCasoConClaveAdmin } from '@/server/caso-firestore-admin';
+import { buscarCasoConClave } from '@/server/consulta-caso-backend';
 
 export async function POST(request: NextRequest) {
   try {
@@ -14,7 +14,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const resultado = await buscarCasoConClaveAdmin(folio, clave);
+    const resultado = await buscarCasoConClave(folio, clave);
     return NextResponse.json(resultado);
   } catch (error) {
     console.error('Error consulta caso:', error);

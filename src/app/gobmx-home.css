@@ -1,0 +1,120 @@
+/* Réplica visual de la portada gob.mx (complementa style-home.css del sitio oficial). */
+.gobmx-home-hero {
+  background-color: #611232;
+  color: #fff;
+}
+
+.gobmx-home-hero .ui-text-gob-mx {
+  font-family: Patria, "Noto Sans", serif;
+  font-size: clamp(3.5rem, 9vw, 6rem);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+
+.gobmx-home-hero .ui-text-segundo-text {
+  font-family: "Noto Sans", sans-serif;
+  font-size: clamp(1.35rem, 3.2vw, 2.35rem);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.gobmx-buscador-pill {
+  display: flex;
+  align-items: stretch;
+  width: min(100%, 920px);
+  margin: 0 auto;
+  background: #fff;
+  border-radius: 9999px;
+  overflow: hidden;
+  min-height: 56px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+.gobmx-buscador-pill input {
+  flex: 1;
+  border: 0;
+  outline: none;
+  padding: 0 1.25rem;
+  font-size: 1rem;
+  color: #333;
+  background: transparent;
+}
+
+.gobmx-buscador-pill input::placeholder {
+  color: #767676;
+}
+
+.gobmx-buscador-submit {
+  width: 56px;
+  min-width: 56px;
+  border: 0;
+  margin: 4px;
+  border-radius: 9999px;
+  background: #611232;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.gobmx-buscador-submit:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.gobmx-tag-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 1.25rem;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+
+.gobmx-tag-chip:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.gobmx-hero-curve {
+  display: block;
+  width: 100%;
+  height: 48px;
+  margin-top: -1px;
+}
+
+.gobmx-card-tramite {
+  background: #611232;
+  border-radius: 12px;
+  color: #fff;
+  min-height: 140px;
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.gobmx-card-tramite .label-consulta {
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+.gobmx-card-tramite .label-titulo {
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.gobmx-card-blanca {
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+  padding: 1.25rem;
+  min-height: 200px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}

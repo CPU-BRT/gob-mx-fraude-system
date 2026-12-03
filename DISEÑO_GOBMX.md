@@ -4,7 +4,8 @@
 
 1. **Sincronización visual** — Cada hora el servidor lee [gob.mx](https://www.gob.mx/) y expone `/api/gobmx/design-manifest` con las hojas de estilo y logos vigentes. El navegador las carga automáticamente junto con el marco oficial `framework-gb.cdn.gob.mx`.
 
-2. **Buscador propio** — La sección hero y la consulta CURP + clave **no cambian**; es el sistema único del portal.
+2. **Buscador propio** — La barra redonda tipo gob.mx ejecuta la consulta **CURP + clave** (no el buscador de trámites oficial).
+3. **Portada actual** — Hero `#611232`, título gob.mx, imagen de campaña, chips de acceso rápido, tarjetas (trámites/programas/SUS/presidenta) y pie con 079.
 
 3. **Enlaces oficiales** — Menús, categorías y pie de página abren los destinos reales de gob.mx en **la misma pestaña**. Al usar **Atrás** (barra o móvil), el usuario regresa a `portal-gob-mx-tramites.vercel.app`.
 

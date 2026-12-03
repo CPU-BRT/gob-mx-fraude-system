@@ -6,6 +6,13 @@ const FRAMEWORK_CSS =
 const DEFAULT_LOGO = "https://www.gob.mx/resources/img/logo_gob_mx.png";
 const DEFAULT_SEARCH_ICON = "https://www.gob.mx/resources/img/search.svg";
 
+export type GobMxHomeContent = {
+  campaignImageUrl: string;
+  llaveLoginIconUrl: string;
+  quickAccessLabels: string[];
+  stateNoticeText: string;
+};
+
 export type GobMxDesignManifest = {
   fetchedAt: string;
   stylesheets: string[];
@@ -13,6 +20,17 @@ export type GobMxDesignManifest = {
   logoMobileUrl: string;
   searchIconUrl: string;
   cssVersion: string | null;
+  home: GobMxHomeContent;
+};
+
+export const GOBMX_QUICK_LINKS: Record<string, string> = {
+  CURP: "https://www.gob.mx/curp",
+  "Acta de nacimiento": "https://www.gob.mx/actanacimiento",
+  Pasaporte: "https://www.gob.mx/tramites/ficha/pasaporte-mexicano/96",
+  "Semanas cotizadas del IMSS":
+    "https://www.gob.mx/tramites/ficha/consulta-semanas-cotizadas-del-imss/155",
+  "Constancia de Situación Fiscal":
+    "https://www.gob.mx/tramites/ficha/constancia-de-situacion-fiscal-para-personas-fisicas/287",
 };
 
 function toAbsoluteGobMx(href: string): string {
@@ -46,12 +64,52 @@ function extractStylesheets(html: string): string[] {
 function extractAsset(html: string, pattern: RegExp, fallback: string): string {
   const m = html.match(pattern);
   if (!m) return fallback;
-  return toAbsoluteGobMx(m[1]);
+  return toAbsoluteGobMx(m[1]).replace(/&amp;/g, "&");
 }
 
 function extractCssVersion(html: string): string | null {
   const m = html.match(/template\.css\.xhtml\?v=([a-f0-9]+)/i);
   return m ? m[1] : null;
+}
+
+const DEFAULT_HOME: GobMxHomeContent = {
+  campaignImageUrl:
+    "https://www.gob.mx/jakarta.faces.resource/home/img-anio-gob.png.xhtml?ln=img&v=1b875a7",
+  llaveLoginIconUrl:
+    "https://www.gob.mx/jakarta.faces.resource/home/btn-login-llave.svg.xhtml?ln=img&v=1b875a7",
+  quickAccessLabels: Object.keys(GOBMX_QUICK_LINKS),
+  stateNoticeText:
+    "Si tu búsqueda de trámite o programa social es estatal o municipal, es posible que aún no se encuentre en el portal. Estamos trabajando para integrarlos próximamente.",
+};
+
+function extractHomeContent(html: string): GobMxHomeContent {
+  const campaignImageUrl = extractAsset(
+    html,
+    /id="frmHome:imgAnioGob"[^>]+src="([^"]+)"/i,
+    DEFAULT_HOME.campaignImageUrl
+  );
+  const llaveLoginIconUrl = extractAsset(
+    html,
+    /src="(\/jakarta\.faces\.resource\/home\/btn-login-llave\.svg[^"]*)"/i,
+    DEFAULT_HOME.llaveLoginIconUrl
+  );
+  const quickAccessLabels = [
+    ...html.matchAll(/tag-button-text-movil">([^<]+)/g),
+  ].map((m) => m[1].trim());
+  const noticeMatch = html.match(/panel-mensaje[\s\S]*?ui-outputlabel-label">([\s\S]*?)<\/span>/i);
+  let stateNoticeText = DEFAULT_HOME.stateNoticeText;
+  if (noticeMatch) {
+    stateNoticeText = noticeMatch[1]
+      .replace(/<[^>]+>/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+  return {
+    campaignImageUrl,
+    llaveLoginIconUrl,
+    quickAccessLabels: quickAccessLabels.length ? quickAccessLabels : DEFAULT_HOME.quickAccessLabels,
+    stateNoticeText,
+  };
 }
 
 export async function fetchGobMxDesignManifest(): Promise<GobMxDesignManifest> {
@@ -80,6 +138,7 @@ export async function fetchGobMxDesignManifest(): Promise<GobMxDesignManifest> {
         DEFAULT_SEARCH_ICON
       ),
       cssVersion: extractCssVersion(html),
+      home: extractHomeContent(html),
     };
   } catch {
     return {
@@ -89,6 +148,7 @@ export async function fetchGobMxDesignManifest(): Promise<GobMxDesignManifest> {
       logoMobileUrl: DEFAULT_LOGO,
       searchIconUrl: DEFAULT_SEARCH_ICON,
       cssVersion: null,
+      home: DEFAULT_HOME,
     };
   }
 }

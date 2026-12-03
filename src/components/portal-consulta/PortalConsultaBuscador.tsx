@@ -1,9 +1,8 @@
 "use client";
 
-import { Search } from "lucide-react";
-import { Input } from "@/components/ui/input";
 import { useState } from "react";
-import { GobMxPortalShell } from "@/components/gobmx/GobMxPortalShell";
+import { GobMxHomeLayout } from "@/components/gobmx/GobMxHomeLayout";
+import { GobMxHomeBody } from "@/components/gobmx/GobMxHomeBody";
 import { GobMxOutboundLink } from "@/components/gobmx/GobMxOutboundLink";
 import { useGobMxDesign } from "@/components/gobmx/GobMxDesignProvider";
 import { consultarCasoEnServidor } from "@/app/lib/consulta-buscador-api";
@@ -16,15 +15,14 @@ import type { ConsultaCasoVista } from "@/app/lib/consulta-buscador-types";
 type PortalConsultaBuscadorProps = {
   /** Ruta del API; por defecto la del portal actual */
   consultaEndpoint?: string;
-  tituloHero?: string;
   placeholderBusqueda?: string;
 };
 
 export default function PortalConsultaBuscador({
   consultaEndpoint = "/api/caso/consulta",
-  tituloHero = "Portal de Consulta de Trámites",
   placeholderBusqueda = "Ingresa tu CURP y tu clave de acceso",
 }: PortalConsultaBuscadorProps) {
+  const design = useGobMxDesign();
   const [busqueda, setBusqueda] = useState("");
   const [casoEncontrado, setCasoEncontrado] = useState<ConsultaCasoVista | null>(null);
   const [buscando, setBuscando] = useState(false);
@@ -87,94 +85,84 @@ export default function PortalConsultaBuscador({
     setErrorTipo("");
   };
 
+  const searchSlot = (
+    <>
+      <form
+        className="gobmx-buscador-pill"
+        onSubmit={(e) => {
+          e.preventDefault();
+          buscarFolio();
+        }}
+      >
+        <input
+          type="text"
+          placeholder={placeholderBusqueda}
+          value={busqueda}
+          onChange={(e) => setBusqueda(e.target.value.toUpperCase())}
+          onKeyPress={handleKeyPress}
+          maxLength={70}
+          aria-label="CURP y clave de acceso"
+        />
+        <button
+          type="submit"
+          className="gobmx-buscador-submit"
+          disabled={buscando}
+          aria-label="Buscar"
+        >
+          <img src={design.searchIconUrl} alt="" width={22} height={22} className="brightness-0 invert" />
+        </button>
+      </form>
+    </>
+  );
+
   return (
-    <GobMxPortalShell
-      hero={
-        <section className="bg-gradient-to-b from-[#3d4f5f] via-[#5a6d7a] to-[#7a8a95] text-white py-12 md:py-24 pb-24 md:pb-32 relative">
-        <div className="container mx-auto px-4">
-          <h1 className="text-2xl md:text-5xl font-bold text-center mb-6 md:mb-12">
-            {tituloHero}
-          </h1>
-
-          <div className="max-w-3xl mx-auto px-4 md:px-0">
-            <div className="flex items-center bg-white rounded-full shadow-lg overflow-hidden">
-              <div className="pl-5 pr-2 py-4 md:py-5 flex items-center justify-center">
-                <Search className="h-5 w-5 md:h-6 md:w-6 text-gray-500" />
-              </div>
-              <Input
-                type="text"
-                placeholder={placeholderBusqueda}
-                value={busqueda}
-                onChange={(e) => setBusqueda(e.target.value.toUpperCase())}
-                onKeyPress={handleKeyPress}
-                className="flex-1 border-0 text-gray-700 text-base md:text-lg px-2 py-4 md:py-5 focus-visible:ring-0 placeholder:text-gray-400 bg-transparent"
-                maxLength={70}
-              />
-              <button
-                type="button"
-                onClick={buscarFolio}
-                disabled={buscando}
-                className="mr-3 px-6 py-3 bg-[#611232] text-white rounded-full hover:bg-[#4d0f28] transition-colors font-medium"
+    <GobMxHomeLayout searchSlot={searchSlot} footer={<PiePagina />}>
+      {mostrarResultados && (
+        <div className="max-w-4xl mx-auto px-4 -mt-2 pb-6">
+          {buscando ? (
+            <div className="bg-white rounded-xl p-6 text-center shadow-lg border">
+              <p className="text-gray-600">Buscando...</p>
+            </div>
+          ) : error ? (
+            <div
+              className={`border-l-4 p-4 rounded-lg ${
+                errorTipo === "caducada"
+                  ? "bg-red-50 border-red-500"
+                  : "bg-yellow-50 border-yellow-500"
+              }`}
+            >
+              <p
+                className={`font-medium ${
+                  errorTipo === "caducada" ? "text-red-700" : "text-yellow-700"
+                }`}
               >
-                {buscando ? "..." : "Buscar"}
-              </button>
+                {errorTipo === "caducada" ? "Clave de acceso caducada" : error}
+              </p>
+              {errorTipo === "caducada" && (
+                <p className="text-red-600 text-sm mt-2">
+                  Solicita una nueva clave de acceso a tu asesor.
+                </p>
+              )}
             </div>
-          </div>
-
-          {mostrarResultados && (
-            <div className="max-w-3xl mx-auto mt-6 px-2 md:px-0">
-              {buscando ? (
-                <div className="bg-white rounded-xl p-6 text-center shadow-lg">
-                  <p className="text-gray-600">Buscando...</p>
-                </div>
-              ) : error ? (
-                <div
-                  className={`border-l-4 p-4 rounded-lg ${
-                    errorTipo === "caducada"
-                      ? "bg-red-50 border-red-500"
-                      : "bg-yellow-50 border-yellow-500"
-                  }`}
+          ) : casoEncontrado ? (
+            <div className="bg-white rounded-xl p-4 md:p-8 shadow-lg border">
+              <div className="flex justify-between items-start mb-4 md:mb-6">
+                <h3 className="text-xl md:text-2xl font-bold text-[#611232]">Resultados</h3>
+                <button
+                  type="button"
+                  onClick={cerrarResultados}
+                  className="text-2xl font-bold text-gray-500 hover:text-gray-700"
                 >
-                  <p
-                    className={`font-medium ${
-                      errorTipo === "caducada" ? "text-red-700" : "text-yellow-700"
-                    }`}
-                  >
-                    {errorTipo === "caducada" ? "Clave de acceso caducada" : error}
-                  </p>
-                  {errorTipo === "caducada" && (
-                    <p className="text-red-600 text-sm mt-2">
-                      Solicita una nueva clave de acceso a tu asesor.
-                    </p>
-                  )}
-                </div>
-              ) : casoEncontrado ? (
-                <div className="bg-white rounded-xl p-4 md:p-8 shadow-2xl">
-                  <div className="flex justify-between items-start mb-4 md:mb-6">
-                    <h3 className="text-xl md:text-2xl font-bold text-[#611232]">Resultados</h3>
-                    <button
-                      type="button"
-                      onClick={cerrarResultados}
-                      className="text-2xl font-bold text-gray-500 hover:text-gray-700"
-                    >
-                      ×
-                    </button>
-                  </div>
-
-                  <ResultadosCasoGrid caso={casoEncontrado} />
-                </div>
-              ) : null}
+                  ×
+                </button>
+              </div>
+              <ResultadosCasoGrid caso={casoEncontrado} />
             </div>
-          )}
+          ) : null}
         </div>
-      </section>
-      }
-    >
-      <EstadisticasDecorativas />
-      <SeccionCategorias />
-      <SeccionBasesDatos />
-      <PiePagina />
-    </GobMxPortalShell>
+      )}
+      <GobMxHomeBody />
+    </GobMxHomeLayout>
   );
 }
 
@@ -327,136 +315,6 @@ function FideicomisoCampo({ etiqueta, valor }: { etiqueta: string; valor?: strin
   );
 }
 
-function EstadisticasDecorativas() {
-  return (
-    <div className="relative z-10 -mt-16 md:-mt-20 pb-8 md:pb-12">
-      <div className="container mx-auto px-4">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-4 max-w-6xl mx-auto">
-          {[
-            { n: "2200", label: "Visualizaciones de datos", href: "https://datos.gob.mx/visualizador" },
-            { n: "6285", label: "Bases de datos", href: "https://datos.gob.mx/dataset" },
-            { n: "184", label: "Instituciones", href: "https://datos.gob.mx/organization" },
-            { n: "28", label: "Categorías", href: "https://datos.gob.mx/group" },
-          ].map((card) => (
-            <div
-              key={card.label}
-              className="bg-white rounded-2xl p-6 md:p-8 text-center shadow-[0_4px_20px_rgba(0,0,0,0.15)] flex flex-col items-center justify-center min-h-[180px]"
-            >
-              <p className="text-4xl md:text-5xl font-bold text-[#333] mb-4">{card.n}</p>
-              <GobMxOutboundLink
-                href={card.href}
-                className="bg-[#611232] text-white text-xs md:text-sm px-4 py-3 rounded-md hover:bg-[#4d0f28] transition-colors font-medium text-center whitespace-nowrap"
-              >
-                {card.label}
-              </GobMxOutboundLink>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function SeccionCategorias() {
-  const cats = [
-    { slug: "agricultura", name: "Agricultura", count: "139", icon: "agricultura.svg" },
-    { slug: "cultura", name: "Cultura", count: "187", icon: "cultura.svg" },
-    { slug: "deporte", name: "Deporte", count: "10", icon: "deporte.svg" },
-    { slug: "derechos_humanos", name: "Derechos humanos", count: "58", icon: "derechos-humanos.svg" },
-    { slug: "ciencia_tecnologia", name: "Ciencia y tecnología", count: "194", icon: "ciencia.svg" },
-    { slug: "catalogo_datos", name: "Catálogo de datos", count: "5", icon: "catalogos.svg" },
-  ];
-  return (
-    <section className="bg-white py-8 md:py-16">
-      <div className="container mx-auto px-4">
-        <h2 className="text-xl md:text-3xl font-bold text-center text-[#333] mb-8 md:mb-10">
-          Consulta por categoría
-        </h2>
-        <div className="flex flex-col md:grid md:grid-cols-3 gap-4 md:gap-8 max-w-4xl mx-auto">
-          {cats.map((c) => (
-            <GobMxOutboundLink
-              key={c.slug}
-              href={`https://datos.gob.mx/group/${c.slug}`}
-              className="flex items-center gap-4 group p-3 md:p-0 bg-gray-50 md:bg-transparent rounded-lg"
-            >
-              <div className="w-14 h-14 flex items-center justify-center flex-shrink-0">
-                <img src={`/icons/${c.icon}`} alt={c.name} className="w-12 h-12" />
-              </div>
-              <div>
-                <p className="font-semibold text-[#611232] underline decoration-[#611232]">{c.name}</p>
-                <p className="text-sm text-gray-500">{c.count} Bases de datos</p>
-              </div>
-            </GobMxOutboundLink>
-          ))}
-        </div>
-        <div className="text-center mt-8 md:mt-10">
-          <GobMxOutboundLink
-            href="https://datos.gob.mx/group/"
-            className="inline-block bg-[#611232] text-white text-base px-10 py-4 rounded-md hover:bg-[#4d0f28] transition-colors font-semibold w-full md:w-auto max-w-md"
-          >
-            Ver todas las categorías
-          </GobMxOutboundLink>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function SeccionBasesDatos() {
-  return (
-    <section className="bg-[#f0f0f0] py-8 md:py-16">
-      <div className="container mx-auto px-4">
-        <h2 className="text-xl md:text-3xl font-bold text-center text-[#333] mb-8 md:mb-10">
-          Bases de datos más utilizadas
-        </h2>
-        <div className="flex flex-col md:flex-row md:justify-center gap-0 max-w-5xl mx-auto">
-          {[
-            {
-              title: "Reporte de salarios brutos y netos de la nómina",
-              href: "https://datos.gob.mx/dataset/reporte_salarios_brutos_netos_nomina",
-            },
-            {
-              title: "Puestos y vacantes SESNA",
-              href: "https://datos.gob.mx/dataset/puestos_vacantes_sesna",
-            },
-            {
-              title: "Padrón de proveedores y contratistas SESNA",
-              href: "https://datos.gob.mx/dataset/padron_proveedores_contratistas_sesna",
-            },
-          ].map((item, i) => (
-            <div
-              key={item.href}
-              className={`bg-transparent p-6 text-center flex-1 ${i < 2 ? "md:border-r md:border-[#A57F2C]" : ""} ${i === 1 ? "border-t border-b md:border-t-0 md:border-b-0 border-[#A57F2C]" : ""}`}
-            >
-              <div className="w-16 h-16 mx-auto mb-4 flex items-center justify-center">
-                <img src="/icons/gobierno.svg" alt="" className="w-12 h-12" />
-              </div>
-              <p className="font-semibold text-gray-800 mb-4">{item.title}</p>
-              <GobMxOutboundLink
-                href={item.href}
-                className="inline-block bg-[#611232] text-white text-sm px-5 py-2 rounded hover:bg-[#4d0f28] transition-colors"
-              >
-                Ver más
-              </GobMxOutboundLink>
-            </div>
-          ))}
-        </div>
-        <div className="text-center mt-8 md:mt-10">
-          <GobMxOutboundLink
-            href="https://historico.datos.gob.mx/"
-            className="text-[#611232] underline font-medium inline-flex items-center gap-1"
-          >
-            Consulta el archivo histórico de los datos
-            <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <path d="M9 18l6-6-6-6" />
-            </svg>
-          </GobMxOutboundLink>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 function PiePagina() {
   const design = useGobMxDesign();
   return (
@@ -531,6 +389,46 @@ function PiePagina() {
                 Denuncia contra servidores públicos
               </GobMxOutboundLink>
             </h3>
+            <p className="text-sm mb-3 font-semibold">Síguenos en</p>
+            <div className="flex gap-3 mb-6">
+              <GobMxOutboundLink href="https://www.facebook.com/gobmexico" aria-label="Facebook">
+                <img
+                  src="https://www.gob.mx/resources/img/footer/facebook.png"
+                  alt=""
+                  width={24}
+                  height={22}
+                />
+              </GobMxOutboundLink>
+              <GobMxOutboundLink href="https://x.com/GobiernoMX" aria-label="X">
+                <img
+                  src="https://www.gob.mx/resources/img/footer/twitter.png"
+                  alt=""
+                  width={25}
+                  height={22}
+                />
+              </GobMxOutboundLink>
+              <GobMxOutboundLink href="https://www.instagram.com/gobmexico/" aria-label="Instagram">
+                <img
+                  src="https://www.gob.mx/resources/img/footer/instagram.png"
+                  alt=""
+                  width={24}
+                  height={22}
+                />
+              </GobMxOutboundLink>
+              <GobMxOutboundLink href="https://www.youtube.com/@gobiernodemexico" aria-label="YouTube">
+                <img
+                  src="https://www.gob.mx/resources/img/footer/youtube.png"
+                  alt=""
+                  width={24}
+                  height={22}
+                />
+              </GobMxOutboundLink>
+            </div>
+            <img
+              src="https://www.gob.mx/resources/img/footer/079.png"
+              alt="079"
+              className="max-w-[320px] w-full"
+            />
           </div>
         </div>
       </div>

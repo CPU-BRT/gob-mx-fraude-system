@@ -20,6 +20,21 @@ const fallbackManifest: GobMxDesignManifest = {
   logoMobileUrl: "https://www.gob.mx/resources/img/logo_gob_mx.png",
   searchIconUrl: "https://www.gob.mx/resources/img/search.svg",
   cssVersion: null,
+  home: {
+    campaignImageUrl:
+      "https://www.gob.mx/jakarta.faces.resource/home/img-anio-gob.png.xhtml?ln=img&v=1b875a7",
+    llaveLoginIconUrl:
+      "https://www.gob.mx/jakarta.faces.resource/home/btn-login-llave.svg.xhtml?ln=img&v=1b875a7",
+    quickAccessLabels: [
+      "CURP",
+      "Acta de nacimiento",
+      "Pasaporte",
+      "Semanas cotizadas del IMSS",
+      "Constancia de Situación Fiscal",
+    ],
+    stateNoticeText:
+      "Si tu búsqueda de trámite o programa social es estatal o municipal, es posible que aún no se encuentre en el portal. Estamos trabajando para integrarlos próximamente.",
+  },
 };
 
 const GobMxDesignContext = createContext<GobMxDesignManifest>(fallbackManifest);

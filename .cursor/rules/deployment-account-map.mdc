@@ -1,0 +1,18 @@
+---
+description: Mapa correcto de cuentas, repos y despliegue para Portal Gob MX
+alwaysApply: true
+---
+
+# Mapa De Deploy
+
+- Responder siempre en español.
+- Proyecto público: `portal-gob-mx`.
+- Equipo Vercel de producción: **MARCA ACME**.
+- Cuenta Vercel de producción: `medinamamama5-8864` (`medinamamama5@gmail.com`).
+- URL en producción: `https://portal-gob-mx-tramites.vercel.app` y admin en `/admin`.
+- Dominio `portal-gob-mx.vercel.app` sigue bloqueado/reservado en cuenta anterior hasta liberarlo.
+- Antes de cualquier deploy: `npx vercel whoami` debe ser `medinamamama5-8864`.
+- No desplegar desde `luisak316-5416`, `cpu-brt`, `BRAYAN's projects` ni otras cuentas salvo petición explícita del usuario.
+- Carpeta local: `C:\Users\Gothics\Portal Gob MX\gob-mx-fraude-system-git`.
+- Migración: seguir `MIGRACION_VERCEL_MARCA_ACME.md`.
+- Verificar `git remote -v` y variables de entorno antes de deploy.

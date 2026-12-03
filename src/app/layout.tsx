@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import "./gobmx-home.css";
 import ClientBody from "./ClientBody";
 
 const geistSans = Geist({
